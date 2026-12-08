@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tailwise: adopt a senior dog</title>
+<meta name="description" content="Tailwise helps adopters find senior dogs and dogs running out of time, matched on how you live, never on a dog's age.">
+<meta name="theme-color" content="#E3F2FC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tailwise: adopt a senior dog">
+<meta property="og:description" content="Tailwise helps adopters find senior dogs and dogs running out of time, matched on how you live, never on a dog's age.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFC93C'/%3E%3Cg fill='%2312304A' transform='translate(4 4) scale(1)'%3E%3Cellipse cx='6' cy='10' rx='2.4' ry='3'/%3E%3Cellipse cx='10.5' cy='5.5' rx='2.4' ry='3'/%3E%3Cellipse cx='17' cy='6.5' rx='2.4' ry='3'/%3E%3Cellipse cx='20' cy='12' rx='2.2' ry='2.8'/%3E%3Cpath d='M12.5 11c3 0 6 3.2 6 6.2 0 2-1.6 3-3.4 3-1.2 0-1.9-.5-2.6-.5s-1.4.5-2.6.5C6.1 20.2 4.5 19.2 4.5 17.2c0-3 3-6.2 6-6.2z'/%3E%3C/g%3E%3C/svg%3E">
+<style>[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+
+
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.4" ry="3"/><ellipse cx="10.5" cy="5.5" rx="2.4" ry="3"/><ellipse cx="17" cy="6.5" rx="2.4" ry="3"/><ellipse cx="20" cy="12" rx="2.2" ry="2.8"/><path d="M12.5 11c3 0 6 3.2 6 6.2 0 2-1.6 3-3.4 3-1.2 0-1.9-.5-2.6-.5s-1.4.5-2.6.5C6.1 20.2 4.5 19.2 4.5 17.2c0-3 3-6.2 6-6.2z"/></svg></span>Tailwise
+    </div>
+    <p class="demo" id="modeNote">Early access. Everything stays on this device until Tailwise connects to its server. Shelters add dogs from the Shelters tab.</p>
+  </header>
+
+  <main id="main">
+    <section id="welcome" class="panel" aria-labelledby="welcome-h">
+      <div class="wmark"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.4" ry="3"/><ellipse cx="10.5" cy="5.5" rx="2.4" ry="3"/><ellipse cx="17" cy="6.5" rx="2.4" ry="3"/><ellipse cx="20" cy="12" rx="2.2" ry="2.8"/><path d="M12.5 11c3 0 6 3.2 6 6.2 0 2-1.6 3-3.4 3-1.2 0-1.9-.5-2.6-.5s-1.4.5-2.6.5C6.1 20.2 4.5 19.2 4.5 17.2c0-3 3-6.2 6-6.2z"/></svg></div>
+      <span class="wpill">Senior dogs and dogs out of time</span>
+      <h2 id="welcome-h">Welcome to Tailwise</h2>
+      <p class="wsub">Meet the older dogs who are waiting the longest, and find the one who fits your life.</p>
+      <button type="button" class="btn wgo" id="w-start">Get started</button>
+      <div class="wmore">
+        <button type="button" class="linkbtn" id="w-continue" hidden>Continue with my matches</button>
+        <button type="button" class="linkbtn" id="w-browse">Browse all dogs</button>
+        <button type="button" class="linkbtn" id="w-shelter">I work at a shelter</button>
+      </div>
+      <ol class="wsteps">
+        <li><b>1</b><div><strong>Tell us about your life</strong><span>Five quick questions, about two minutes.</span></div></li>
+        <li><b>2</b><div><strong>Meet your matches</strong><span>Swipe through dogs near you, matched on temperament and care, never on age.</span></div></li>
+        <li><b>3</b><div><strong>Reach the shelter</strong><span>Send a note straight to the shelter about a dog you want to meet.</span></div></li>
+      </ol>
+      <p class="wfine">No account needed to look around.</p>
+    </section>
+
+    <section id="quiz" class="panel" aria-labelledby="quiz-h" hidden>
+      <div id="quiz-intro">
+        <span class="eyebrow">Tailwise · senior dogs and dogs out of time</span>
+        <h2 id="quiz-h">Find the older dog who fits your life.</h2>
+        <p class="lede" style="margin-top:8px">Five quick steps, about two minutes. We match on how you live, never on a dog's age.</p>
+      </div>
+      <div class="qprog"><div class="lbl"><span id="qstep" aria-live="polite"></span><button class="linkbtn" id="qskip">Skip to dogs</button></div><div class="qbar" aria-hidden="true"><i id="qbar"></i></div></div>
+      <div id="qbody" class="qbody"></div>
+      <p class="err" id="qerr" role="alert" hidden></p>
+      <div class="qnav"><button class="btn ghost" id="qback">Back</button><button class="btn" id="qnext">Next</button></div>
+      <details class="how"><summary>How matching works</summary>
+        <p>Your fit score comes only from what you tell us and from each dog's temperament, size, care needs and estimated costs. A dog's age is never part of it. Your ZIP and radius decide which shelters are in range. When two dogs fit about equally, dogs with the fewest days left, then dogs who have waited longest, appear a little earlier. Anything a shelter has not assessed is shown as unknown, never assumed. Work hours set how long the dog would be alone. Sleep schedule, meals and your own words are passed to the shelter with your interest but are not scored yet.</p>
+      </details>
+    </section>
+
+    <section id="deck" hidden aria-label="Dog matches">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="deckbar"><span id="progress" aria-live="polite"></span><span><span id="filter-note"></span> <button class="linkbtn" id="edit">Change my answers</button></span></div>
+        <div class="fchips" id="fchips" role="group" aria-label="Filter dogs">
+          <button class="fchip" data-f="all" aria-pressed="true">All dogs</button>
+          <button class="fchip" data-f="urgent" aria-pressed="false">Urgent</button>
+          <button class="fchip" data-f="senior" aria-pressed="false">Seniors</button>
+        </div>
+        <div class="stage-wrap" id="stagewrap"><div id="stage"></div></div>
+        <div class="actions" id="actions">
+          <button class="round sm undo" id="btn-undo" aria-label="Undo last swipe" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+          <button class="round pass" id="btn-pass" aria-label="Pass" title="Pass"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <button class="round star" id="btn-star" aria-label="I can adopt or foster this dog now" title="I can help now"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.300l-5.900 3.200 1.200-6.500L2.500 9.400l6.600-.9z"/></svg></button>
+          <button class="round save" id="btn-save" aria-label="Save this dog" title="Save"><svg viewBox="0 0 24 24"><path d="M12 21s-7.500-4.600-9.500-9.300C1.300 8.700 3 5.500 6.300 5.500c2 0 3.500 1.100 5.700 3.300 2.200-2.200 3.700-3.300 5.700-3.300 3.300 0 5 3.200 3.800 6.200C19.500 16.400 12 21 12 21z"/></svg></button>
+        </div>
+        <div class="labels" aria-hidden="true"><span>Undo</span><span>Pass</span><span>I can help now</span><span>Save</span></div>
+        <p class="hint" id="hint">Drag the card, or use the arrow keys. Right saves, left passes, up means you can help now.</p>
+      </div>
+    </section>
+
+    <section id="browse" class="list" hidden aria-label="Browse dogs"></section>
+    <section id="why" class="list" hidden aria-label="Why dogs wait"></section>
+    <section id="saved" class="list" hidden aria-label="Saved dogs"></section>
+    <section id="shelters" class="list" hidden aria-label="Shelter portal"></section>
+  </main>
+
+  <p class="foot">Urgent means a dog is on a shelter's euthanasia list. Life stages use weight-based age cutoffs.</p>
+</div>
+
+<nav class="nav" aria-label="Sections">
+  <div class="nav-in">
+    <button class="nt" id="tab-find" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.500-4.600-9.500-9.300C1.300 8.700 3 5.500 6.300 5.500c2 0 3.500 1.100 5.700 3.300 2.200-2.200 3.700-3.300 5.700-3.300 3.300 0 5 3.200 3.800 6.200C19.500 16.400 12 21 12 21z"/></svg>Discover</button>
+    <button class="nt" id="tab-browse" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Browse<span class="badge warn" id="ucount" hidden>0</span></button>
+    <button class="nt" id="tab-why" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Insights</button>
+    <button class="nt" id="tab-saved" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved<span class="badge" id="count" hidden>0</span></button>
+    <button class="nt" id="tab-shelters" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12M9 21v-7h6v7"/></svg>Shelters<span class="badge warn" id="icount" hidden>0</span></button>
+  </div>
+</nav>
+
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="sheet-bg" id="sheet-bg"></div>
+  <div class="sheet" id="sheet-box" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+    <button class="sheet-x" id="sheet-x" aria-label="Close">&times;</button>
+    <div id="sheet-body" style="display:flex;flex-direction:column;gap:16px"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="data/zipcodes.js"></script>
+<script src="data/austin-stats.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/state.js"></script>
+<script src="js/dogs.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/discover.js"></script>
+<script src="js/sheets.js"></script>
+<script src="js/import.js"></script>
+<script src="js/shelter-portal.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/browse.js"></script>
+<script src="js/insights.js"></script>
+<script src="js/server.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
